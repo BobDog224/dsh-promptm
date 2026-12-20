@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prompt injector",
+    "description": "Save standing instructions and automatically add them to matching conversations. Edit prompts as separate blocks, automatically numbered 1., 2., 3., … Global prompts apply to every conversation; folder prompts apply only to conversations whose working directory is that folder or a subfolder. Click Prompt injector at the top-left of the window to configure them, export a JSON backup, or import one with merge or replace. Prompts are stored in local DSH data and take effect from the next model request."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "@local/prompt-injector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Global and folder-scoped standing instructions for DeepSeek Harness, with numbered prompt blocks and JSON import/export",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BobDog224/dsh-prompt.git"
+  },
+  "homepage": "https://github.com/BobDog224/dsh-prompt#readme",
+  "bugs": {
+    "url": "https://github.com/BobDog224/dsh-prompt/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none test/*.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check src/core.js && node --check src/store.js && node --check src/api.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

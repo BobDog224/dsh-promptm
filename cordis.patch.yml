@@ -1,0 +1,3 @@
+- insert:
+    - id: prompt-injector
+      name: '@local/prompt-injector'
